@@ -1,0 +1,45 @@
+{
+  "name": "@receiptprotocol/sdk",
+  "version": "0.1.0-alpha.1",
+  "description": "TypeScript SDK for Get with Receipt",
+  "license": "MIT",
+  "homepage": "https://github.com/Receiptprotocol/receipt-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Receiptprotocol/receipt-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Receiptprotocol/receipt-sdk/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun test ./tests",
+    "build": "tsc -p tsconfig.build.json",
+    "check": "bun run typecheck && bun run test && bun run build",
+    "prepack": "bun run check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.17",
+    "typescript": "5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "private": false
+}
